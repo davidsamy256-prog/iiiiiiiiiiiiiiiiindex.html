@@ -1,1103 +1,335 @@
+```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة الفراعنة التفاعلية - اختبار التاريخ</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بوابة الفراعنة التفاعلية | اختبار التاريخ - الحياة الاجتماعية والدينية</title>
+    <!-- استدعاء خط Cairo و Amiri للكتابة التاريخية والعصرية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        historical: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                        },
+                        lapis: {
+                            800: '#0f172a',
+                            900: '#090d16',
+                            950: '#05080f',
+                        },
+                        papyrus: {
+                            50: '#fdfbf7',
+                            100: '#f7f1e3',
+                            200: '#ede0c9',
+                            300: '#dec7a1',
+                            800: '#4a3b2c',
+                            900: '#2c2219',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                        'spin-slow': 'spin 25s linear infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(234, 179, 8, 0.3)' },
+                            '50%': { boxShadow: '0 0 30px rgba(234, 179, 8, 0.7)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            --bg-overlay: rgba(15, 11, 5, 0.85);
-            --card-bg: rgba(34, 25, 12, 0.92);
-            --text-main: #f5e6c8;
-            --text-muted: #c9b38c;
-            --gold-primary: #d4af37;
-            --gold-hover: #f3ce5a;
-            --border-gold: rgba(212, 175, 55, 0.45);
-            --option-bg: rgba(255, 255, 255, 0.05);
-            --option-hover: rgba(212, 175, 55, 0.2);
-            --danger: #e63946;
-            --success: #2a9d8f;
-            --bg-image: url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1920&q=80');
-        }
-
-        [data-theme="light"] {
-            --bg-overlay: rgba(247, 238, 220, 0.88);
-            --card-bg: rgba(255, 250, 240, 0.95);
-            --text-main: #2b1d0e;
-            --text-muted: #5c4328;
-            --gold-primary: #b58918;
-            --gold-hover: #8c6608;
-            --border-gold: rgba(181, 137, 24, 0.5);
-            --option-bg: rgba(181, 137, 24, 0.08);
-            --option-hover: rgba(181, 137, 24, 0.22);
-        }
-
-        [data-theme="bw"] {
-            --bg-overlay: rgba(10, 10, 10, 0.9);
-            --card-bg: rgba(25, 25, 25, 0.96);
-            --text-main: #ffffff;
-            --text-muted: #b0b0b0;
-            --gold-primary: #e0e0e0;
-            --gold-hover: #ffffff;
-            --border-gold: rgba(255, 255, 255, 0.4);
-            --option-bg: rgba(255, 255, 255, 0.07);
-            --option-hover: rgba(255, 255, 255, 0.2);
-            filter: grayscale(100%);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-            user-select: none;
-        }
-
+        /* تخصيصات بصرية فرعونية متقدمة */
         body {
-            background-image: var(--bg-image);
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            transition: all 0.4s ease;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            user-select: none; /* منع النسخ */
+            -webkit-user-select: none;
         }
-
-        .backdrop {
-            background: var(--bg-overlay);
-            min-height: 100vh;
-            padding-bottom: 50px;
-            transition: background 0.4s ease;
+        textarea, input {
+            user-select: text !important;
+            -webkit-user-select: text !important;
         }
-
-        /* Top Bar */
-        .top-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 30px;
-            background: var(--card-bg);
-            border-bottom: 2px solid var(--gold-primary);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            gap: 10px;
+        .cartouche-border {
+            border: 2px solid #eab308;
+            box-shadow: inset 0 0 15px rgba(234, 179, 8, 0.15), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
         }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(234, 179, 8, 0.28);
         }
-
-        .logo-icon {
-            font-size: 2rem;
-            color: var(--gold-primary);
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        .glass-card {
+            background: rgba(253, 251, 247, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(161, 98, 7, 0.3);
         }
-
-        .logo-area h1 {
-            font-size: 1.4rem;
-            color: var(--gold-primary);
-            font-weight: 900;
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #b45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
+        .light-gold-text {
+            background: linear-gradient(135deg, #92400e 0%, #b45309 50%, #78350f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-
-        .ctrl-btn {
-            background: var(--option-bg);
-            color: var(--text-main);
-            border: 1px solid var(--border-gold);
-            padding: 7px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 700;
-            transition: all 0.25s;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+        .option-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
-
-        .ctrl-btn:hover {
-            background: var(--gold-primary);
-            color: #111;
-            transform: translateY(-2px);
+        .option-btn:hover:not(:disabled) {
+            transform: translateX(-6px) scale(1.01);
         }
-
-        .container {
-            max-width: 950px;
-            margin: 30px auto;
-            padding: 0 20px;
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.98);
         }
-
-        .card {
-            background: var(--card-bg);
-            border: 2px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
-            margin-bottom: 25px;
-            animation: fadeIn 0.5s ease;
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.2);
         }
-
-        .hero-title {
-            text-align: center;
-            color: var(--gold-primary);
-            font-size: 2rem;
-            margin-bottom: 10px;
+        ::-webkit-scrollbar-thumb {
+            background: #ca8a04;
+            border-radius: 999px;
         }
-
-        .hero-sub {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 25px;
-            font-size: 1.05rem;
-        }
-
-        .warning-box {
-            background: rgba(230, 57, 70, 0.15);
-            border: 1px solid var(--danger);
-            border-radius: 12px;
-            padding: 15px 20px;
-            margin-bottom: 25px;
-            color: #ff8a93;
-        }
-
-        [data-theme="light"] .warning-box {
-            color: #b01c28;
-        }
-
-        .warning-box h3 {
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-        }
-
-        .input-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 700;
-            color: var(--gold-primary);
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 2px solid var(--border-gold);
-            background: var(--option-bg);
-            color: var(--text-main);
-            font-size: 1.1rem;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .input-field:focus {
-            border-color: var(--gold-primary);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #d4af37, #aa8018);
-            color: #140e04;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.15rem;
-            font-weight: 900;
-            border-radius: 12px;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.55);
-        }
-
-        /* Tabs for Sections */
-        .section-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .tab-btn {
-            padding: 18px;
-            border-radius: 14px;
-            border: 2px solid var(--border-gold);
-            background: var(--card-bg);
-            color: var(--text-main);
-            font-size: 1.2rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, #d4af37, #9e7614);
-            color: #111;
-            border-color: #fff;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-        }
-
-        .status-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            padding: 12px 20px;
-            border-radius: 12px;
-            border: 1px solid var(--border-gold);
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .question-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 20px;
-            transition: transform 0.2s;
-        }
-
-        .q-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .q-num {
-            background: var(--gold-primary);
-            color: #111;
-            font-weight: 900;
-            min-width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            margin-top: 2px;
-        }
-
-        .q-text {
-            font-size: 1.1rem;
-            font-weight: 700;
-            line-height: 1.6;
-        }
-
-        .q-context-box {
-            background: rgba(212, 175, 55, 0.1);
-            border-right: 4px solid var(--gold-primary);
-            padding: 12px 16px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        .pyramid-diagram {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 15px auto;
-            max-width: 380px;
-            gap: 4px;
-        }
-
-        .p-tier {
-            background: linear-gradient(90deg, rgba(212,175,55,0.25), rgba(212,175,55,0.5), rgba(212,175,55,0.25));
-            border: 1px solid var(--gold-primary);
-            text-align: center;
-            padding: 6px 10px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            border-radius: 6px;
-        }
-
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        @media (max-width: 650px) {
-            .options-grid {
-                grid-template-columns: 1fr;
-            }
-            .section-tabs {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .option-label {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 16px;
-            background: var(--option-bg);
-            border: 1px solid var(--border-gold);
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-weight: 600;
-        }
-
-        .option-label:hover {
-            background: var(--option-hover);
-            border-color: var(--gold-primary);
-        }
-
-        .option-label.selected {
-            background: rgba(212, 175, 55, 0.35);
-            border: 2px solid var(--gold-primary);
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
-        }
-
-        .essay-input {
-            width: 100%;
-            min-height: 90px;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border-gold);
-            background: var(--option-bg);
-            color: var(--text-main);
-            font-size: 1rem;
-            resize: vertical;
-            user-select: text;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* Admin Table */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-            font-size: 0.9rem;
-        }
-
-        th, td {
-            border: 1px solid var(--border-gold);
-            padding: 12px;
-            text-align: center;
-        }
-
-        th {
-            background: rgba(212, 175, 55, 0.25);
-            color: var(--gold-primary);
-            font-weight: 800;
-        }
-
-        .badge-cheat {
-            background: var(--danger);
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .badge-ok {
-            background: var(--success);
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .modal-overlay {
+        /* تأثير الجزيئات الذهبية عند النقر */
+        .sparkle {
             position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 999;
-            padding: 20px;
+            pointer-events: none;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fef08a, #eab308);
+            box-shadow: 0 0 10px #facc15;
+            z-index: 9999;
+            animation: sparkleAnim 0.7s ease-out forwards;
         }
-
-        .modal-box {
-            background: var(--card-bg);
-            border: 2px solid var(--gold-primary);
-            border-radius: 16px;
-            padding: 28px;
-            max-width: 750px;
-            width: 100%;
-            max-height: 85vh;
-            overflow-y: auto;
+        @keyframes sparkleAnim {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
         }
     </style>
 </head>
-<body data-theme="dark">
-<div class="backdrop">
-    <!-- Top Control Bar -->
-    <header class="top-bar">
-        <div class="logo-area">
-            <span class="logo-icon">𓂀</span>
-            <div>
-                <h1>بوابة الفراعنة التفاعلية</h1>
-                <small style="color: var(--text-muted);">التاريخ المصري القديم - الحضارة والحياة الاجتماعية والدينية</small>
+<body class="min-h-screen transition-colors duration-500 bg-papyrus-100 text-papyrus-900 dark:bg-lapis-950 dark:text-amber-50 relative">
+
+    <!-- الخلفيات التاريخية المتحركة (SVG + CSS) -->
+    <div id="historical-bg-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden transition-opacity duration-700">
+        <!-- الخلفية 1: أهرامات الجيزة وأبو الهول والنجوم -->
+        <div id="bg-pyramids" class="absolute inset-0 transition-opacity duration-700 opacity-100">
+            <div class="absolute inset-0 bg-gradient-to-b from-amber-200/40 via-orange-100/30 to-papyrus-200/90 dark:from-lapis-950 dark:via-indigo-950/90 dark:to-lapis-900"></div>
+            <!-- شمس / قمر فرعوني -->
+            <div class="absolute top-12 left-12 w-32 h-32 md:w-48 md:h-48 rounded-full bg-gradient-to-tr from-amber-500/30 to-yellow-200/50 dark:from-amber-500/20 dark:to-yellow-300/30 blur-xl animate-pulse"></div>
+            <div class="absolute top-16 left-16 w-24 h-24 md:w-36 md:h-36 rounded-full border-2 border-amber-500/30 flex items-center justify-center">
+                <div class="w-16 h-16 md:w-24 md:h-24 rounded-full bg-amber-400/20"></div>
+            </div>
+            <!-- نقش هيروغليفي عائم في الخلفية -->
+            <div class="absolute inset-0 opacity-[0.04] dark:opacity-[0.06] text-4xl md:text-6xl flex flex-wrap gap-12 p-8 justify-around items-center overflow-hidden select-none">
+                <span>𓂀</span><span>𓆣</span><span>𓋹</span><span>𓇳</span><span>𓆸</span><span>𓅃</span><span>𓏏</span><span>𓊹</span>
+                <span>𓂀</span><span>𓆣</span><span>𓋹</span><span>𓇳</span><span>𓆸</span><span>𓅃</span><span>𓏏</span><span>𓊹</span>
+                <span>𓂀</span><span>𓆣</span><span>𓋹</span><span>𓇳</span><span>𓆸</span><span>𓅃</span><span>𓏏</span><span>𓊹</span>
+            </div>
+            <!-- رسم الأهرامات في الأسفل -->
+            <svg class="absolute bottom-0 w-full h-64 md:h-96 opacity-25 dark:opacity-35" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <polygon points="100,320 420,60 740,320" fill="currentColor" class="text-amber-700 dark:text-amber-600/40"/>
+                <polygon points="420,60 740,320 560,320" fill="currentColor" class="text-amber-900 dark:text-amber-900/60"/>
+                <polygon points="580,320 860,100 1140,320" fill="currentColor" class="text-amber-600 dark:text-amber-500/30"/>
+                <polygon points="860,100 1140,320 990,320" fill="currentColor" class="text-amber-800 dark:text-amber-800/50"/>
+                <polygon points="1020,320 1220,170 1420,320" fill="currentColor" class="text-amber-700 dark:text-amber-600/30"/>
+                <!-- كثبان رملية -->
+                <path d="M0,290 Q360,260 720,295 T1440,285 L1440,320 L0,320 Z" fill="currentColor" class="text-amber-800/40 dark:text-lapis-950"/>
+            </svg>
+        </div>
+
+        <!-- الخلفية 2: معبد الكرنك وأعمدة اللوتس -->
+        <div id="bg-temple" class="absolute inset-0 transition-opacity duration-700 opacity-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-200/60 via-amber-100/40 to-papyrus-200/90 dark:from-slate-950 dark:via-stone-900/90 dark:to-lapis-950"></div>
+            <svg class="absolute inset-0 w-full h-full opacity-15 dark:opacity-20" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+                <!-- أعمدة معبد فرعونية -->
+                <g fill="currentColor" class="text-amber-800 dark:text-amber-500">
+                    <rect x="80" y="100" width="60" height="650" rx="6"/>
+                    <path d="M60,100 Q110,150 160,100 L150,70 L70,70 Z"/>
+                    <rect x="260" y="100" width="60" height="650" rx="6"/>
+                    <path d="M240,100 Q290,150 340,100 L330,70 L250,70 Z"/>
+                    <rect x="880" y="100" width="60" height="650" rx="6"/>
+                    <path d="M860,100 Q910,150 960,100 L950,70 L870,70 Z"/>
+                    <rect x="1060" y="100" width="60" height="650" rx="6"/>
+                    <path d="M1040,100 Q1090,150 1140,100 L1130,70 L1050,70 Z"/>
+                    <!-- قرص الشمس المجنح في الأعلى -->
+                    <circle cx="600" cy="110" r="35"/>
+                    <path d="M555,110 Q420,70 340,115 Q440,130 555,120 Z"/>
+                    <path d="M645,110 Q780,70 860,115 Q760,130 645,120 Z"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- الخلفية 3: بردية ملكية ونقوش ذهبية -->
+        <div id="bg-hieroglyphs" class="absolute inset-0 transition-opacity duration-700 opacity-0">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-300/20 via-papyrus-100 to-papyrus-200 dark:from-amber-900/20 dark:via-lapis-950 dark:to-black"></div>
+            <div class="absolute inset-0 flex items-center justify-center opacity-10 dark:opacity-15">
+                <div class="w-[500px] h-[500px] border-4 border-dashed border-amber-500 rounded-full animate-spin-slow flex items-center justify-center">
+                    <div class="w-[360px] h-[360px] border-2 border-amber-400 rounded-full flex items-center justify-center text-8xl">
+                        𓂀
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="controls">
-            <button class="ctrl-btn" onclick="playClick(); toggleMusic()" id="musicBtn">🎵 تشغيل الموسيقى</button>
-            <button class="ctrl-btn" onclick="playClick(); cycleBg()">🏛️ تغيير الخلفية</button>
-            <button class="ctrl-btn" onclick="playClick(); setTheme('dark')">🌙 ليلي</button>
-            <button class="ctrl-btn" onclick="playClick(); setTheme('light')">☀️ نهاري</button>
-            <button class="ctrl-btn" onclick="playClick(); setTheme('bw')">🏁 أبيض وأسود</button>
-            <button class="ctrl-btn" onclick="playClick(); openAdminLogin()" style="border-color: var(--gold-primary);">🔐 لوحة المستر</button>
+    </div>
+
+    <!-- الشريط العلوي التفاعلي (HUD & Controls) -->
+    <header class="sticky top-0 z-40 glass-card border-b border-amber-500/30 shadow-lg px-3 py-2.5 md:px-6">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- الشعار -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center text-white text-2xl shadow-md animate-pulse-glow">
+                    𓂀
+                </div>
+                <div>
+                    <h1 class="font-black text-base md:text-xl tracking-wide dark:gold-gradient-text light-gold-text">
+                        بوابة الفراعنة التفاعلية
+                    </h1>
+                    <p class="text-[11px] md:text-xs text-papyrus-800 dark:text-amber-300/80 font-semibold">
+                        التاريخ للصف الأول الثانوي • الوحدة الثانية
+                    </p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم (الموسيقى، الوضع الليلي/النهاري، الخلفيات، بوابة المستر) -->
+            <div class="flex items-center gap-1.5 md:gap-2.5">
+                <!-- زر الموسيقى الفرعونية والبيانو -->
+                <button id="music-toggle-btn" onclick="togglePharaonicMusic()" title="تشغيل/إيقاف الموسيقى الفرعونية الهادئة"
+                    class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-xs md:text-sm font-bold transition">
+                    <span id="music-icon">🔇</span>
+                    <span class="hidden sm:inline" id="music-label">موسيقى فرعونية</span>
+                </button>
+
+                <!-- زر تبديل الخلفية التاريخية -->
+                <button onclick="cycleBackground()" title="تغيير الخلفية التاريخية"
+                    class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-xs md:text-sm font-bold transition">
+                    <span>🏛️</span>
+                    <span class="hidden md:inline" id="bg-label">الأهرامات</span>
+                </button>
+
+                <!-- زر الوضع الداكن / الفاتح -->
+                <button onclick="toggleTheme()" title="تبديل الوضع الليلي / النهاري"
+                    class="p-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-base transition">
+                    <span id="theme-icon">☀️</span>
+                </button>
+
+                <!-- زر بوابة المستر (الأدمن) -->
+                <button id="admin-nav-btn" onclick="openAdminModal()"
+                    class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-white text-xs md:text-sm font-bold shadow-md transition">
+                    <span>👑</span>
+                    <span>بوابة المستر</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <div class="container">
-        <!-- 1. Entry Screen -->
-        <section id="entryScreen" class="card">
-            <h2 class="hero-title">𓋹 مرحباً بك في معبد المعرفة التاريخي 𓋹</h2>
-            <p class="hero-sub">اختبار تفاعلي شامل في ركني الحياة الاجتماعية والحياة الدينية في مصر الفرعونية</p>
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 max-w-6xl mx-auto px-3 py-6 md:px-6 md:py-8">
 
-            <div class="warning-box">
-                <h3>⚠️ تعليمات ونظام المراقبة المشددة:</h3>
-                <ul style="padding-right: 20px; line-height: 1.8;">
-                    <li>بمجرد الضغط على زر بدء الاختبار، يتم تفعيل <strong>نظام الرقابة الصارم</strong>.</li>
-                    <li>يُمنع منعاً باتاً الخروج من الصفحة، أو فتح تبويب آخر، أو تصغير المتصفح، أو الانتقال لتطبيق آخر.</li>
-                    <li>في حالة محاولة الخروج من صفحة الاختبار لأي سبب، <strong>سيتم إغلاق الاختبار تلقائياً وإرسال درجتك للمستر (صفر) فوراً</strong>.</li>
-                    <li>الاختبار مقسم إلى ركنين: <strong>ركن الحياة الاجتماعية</strong> و<strong>ركن الحياة الدينية</strong>، احرص على الإجابة عن جميع الأسئلة في الركنين قبل التسليم.</li>
-                </ul>
-            </div>
-
-            <div class="input-group">
-                <label for="studentName">اكتب اسمك الثلاثي بالكامل للدخول:</label>
-                <input type="text" id="studentName" class="input-field" placeholder="أدخل اسمك هنا..." autocomplete="off">
-            </div>
-
-            <button class="btn-primary" onclick="playClick(); startExam()">⚔️ بدء الاختبار وتفعيل المراقبة</button>
-        </section>
-
-        <!-- 2. Exam Screen -->
-        <section id="examScreen" class="hidden">
-            <div class="status-bar">
-                <div>👤 الطالب: <strong id="displayStudentName" style="color: var(--gold-primary);"></strong></div>
-                <div>🛡️ حالة الرقابة: <strong style="color: #4ade80;">مُفعّلة ومشددة</strong></div>
-                <div>📊 تم حل: <strong id="answeredCount">0</strong> / <strong id="totalMcqCount">71</strong> (اختياري)</div>
-            </div>
-
-            <div class="section-tabs">
-                <button class="tab-btn active" id="tabSocialBtn" onclick="playClick(); switchSection('social')">
-                    🏛️ ركن الحياة الاجتماعية
-                    <div style="font-size: 0.85rem; font-weight: normal; margin-top: 4px;">(31 سؤال اختياري + 6 أسئلة مقالية)</div>
-                </button>
-                <button class="tab-btn" id="tabReligiousBtn" onclick="playClick(); switchSection('religious')">
-                    𓁈 ركن الحياة الدينية
-                    <div style="font-size: 0.85rem; font-weight: normal; margin-top: 4px;">(40 سؤال اختياري + 4 أسئلة مقالية)</div>
-                </button>
-            </div>
-
-            <div id="socialContainer"></div>
-            <div id="religiousContainer" class="hidden"></div>
-
-            <div class="card" style="text-align: center;">
-                <p style="margin-bottom: 15px; color: var(--text-muted);">تأكد من إجابتك على أسئلة الركنين (الحياة الاجتماعية والحياة الدينية) قبل الإرسال النهائي للمستر.</p>
-                <button class="btn-primary" onclick="playClick(); submitExam(false)">📜 إنهاء الاختبار وإرسال النتيجة للمستر</button>
-            </div>
-        </section>
-
-        <!-- 3. Result Screen -->
-        <section id="resultScreen" class="card hidden" style="text-align: center;">
-            <div id="resultIcon" style="font-size: 4rem; margin-bottom: 10px;">🏆</div>
-            <h2 id="resultTitle" class="hero-title">تم إرسال إجاباتك إلى المستر بنجاح!</h2>
-            <p id="resultDesc" class="hero-sub"></p>
-
-            <div style="background: var(--option-bg); border: 2px solid var(--gold-primary); border-radius: 14px; padding: 20px; max-width: 500px; margin: 20px auto;">
-                <div style="font-size: 1.1rem; margin-bottom: 8px;">الدرجة النهائية في الأسئلة الموضوعية:</div>
-                <div id="finalScoreDisplay" style="font-size: 2.5rem; font-weight: 900; color: var(--gold-primary);"></div>
-                <div id="sectionBreakdown" style="margin-top: 12px; font-size: 0.95rem; color: var(--text-muted);"></div>
-            </div>
-
-            <button class="ctrl-btn" style="margin: 0 auto;" onclick="playClick(); location.reload()">🔄 العودة للصفحة الرئيسية</button>
-        </section>
-
-        <!-- 4. Admin Dashboard -->
-        <section id="adminScreen" class="card hidden">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
-                <h2 style="color: var(--gold-primary);">👑 لوحة تحكم المستر - سجل نتائج الطلاب</h2>
-                <div style="display: flex; gap: 8px;">
-                    <button class="ctrl-btn" onclick="playClick(); exportCSV()">📥 تصدير النتائج (CSV)</button>
-                    <button class="ctrl-btn" onclick="playClick(); clearRecords()" style="border-color: var(--danger); color: var(--danger);">🗑️ مسح السجل</button>
-                    <button class="ctrl-btn" onclick="playClick(); closeAdmin()">❌ إغلاق</button>
+        <!-- ==================== 1. شاشة البداية وتسجيل الطالب ==================== -->
+        <section id="welcome-screen" class="space-y-6 animate-fade-in">
+            <!-- بطاقة الترحيب الرئيسية -->
+            <div class="glass-card rounded-3xl p-6 md:p-10 cartouche-border text-center relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-800 dark:text-amber-300 text-xs md:text-sm font-bold mb-4">
+                    <span>𓆣</span>
+                    <span>اختبار تفاعلي شامل بأحدث نظام محاكاة فرعوني</span>
+                    <span>𓆣</span>
                 </div>
-            </div>
-            <div style="overflow-x: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>اسم الطالب</th>
-                            <th>الدرجة الكلية (من 71)</th>
-                            <th>الحياة الاجتماعية (من 31)</th>
-                            <th>الحياة الدينية (من 40)</th>
-                            <th>حالة المراقبة</th>
-                            <th>وقت التسليم</th>
-                            <th>التفاصيل</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminTableBody"></tbody>
-                </table>
-            </div>
-        </section>
-    </div>
-</div>
+                <h2 class="text-2xl md:text-4xl font-black mb-3 dark:text-amber-300 text-amber-900">
+                    اختبر براعتك في الحضارة المصرية القديمة
+                </h2>
+                <p class="text-sm md:text-base text-papyrus-800 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    موسوعة أسئلة شاملة مستخرجة بدقة من كتاب الامتحان تشمل
+                    <span class="font-bold text-amber-700 dark:text-amber-400">ركن الحياة الاجتماعية (31 سؤال اختياري + 6 مقالي)</span>
+                    و
+                    <span class="font-bold text-amber-700 dark:text-amber-400">ركن الحياة الدينية (40 سؤال اختياري + 4 مقالي)</span>.
+                </p>
 
-<!-- Admin Password Modal (No placeholder/example hint) -->
-<div id="adminModal" class="modal-overlay hidden">
-    <div class="modal-box" style="max-width: 400px; text-align: center;">
-        <h3 style="color: var(--gold-primary); margin-bottom: 15px;">🔐 دخول لوحة المستر</h3>
-        <input type="password" id="adminPassInput" class="input-field" style="text-align: center; margin-bottom: 15px;" autocomplete="new-password">
-        <div style="display: flex; gap: 10px;">
-            <button class="btn-primary" style="padding: 10px;" onclick="playClick(); verifyAdmin()">دخول</button>
-            <button class="ctrl-btn" style="width: 100%; justify-content: center;" onclick="playClick(); closeAdminModal()">إلغاء</button>
-        </div>
-    </div>
-</div>
-
-<!-- Student Details Modal -->
-<div id="detailsModal" class="modal-overlay hidden">
-    <div class="modal-box">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-            <h3 id="detailsTitle" style="color: var(--gold-primary);">تفاصيل إجابات الطالب</h3>
-            <button class="ctrl-btn" onclick="playClick(); document.getElementById('detailsModal').classList.add('hidden')">إغلاق</button>
-        </div>
-        <div id="detailsContent" style="line-height: 1.8;"></div>
-    </div>
-</div>
-
-<script>
-    // ======================== 1. DATA: ALL QUESTIONS ========================
-    const socialQuestions = [
-        { num: 1, q: "تدل طقوس رياضة الصيد التي كان يمارسها المصري القديم على ............", opts: ["أ) ميله إلى حياة الترف.", "ب) مدى الترابط الأسري.", "ج) اقتصارها على الملوك.", "د) تعدد الأعياد والاحتفالات."], ans: 1 },
-        { num: 2, q: "إذا استدعيت للدراسة والتعلم في قصر فرعون فتتوقع أن يكون أبوك من ............", opts: ["أ) صغار الكهنة.", "ب) حكام الأقاليم.", "ج) الفنانين.", "د) الموظفين."], ans: 1 },
-        { num: 3, q: "تشابهت مساكن العامة مع مساكن الأغنياء بمصر الفرعونية في ............", opts: ["أ) الاعتماد على الرواسب النيلية.", "ب) اتساع المساكن.", "ج) تعدد الطوابق وفخامة الأثاث.", "د) وجود حديقة للمسكن."], ans: 0 },
-        { num: 4, q: "أي من الأعياد المصرية الآتية جمعت بين الجانب الديني والجانب السياسي؟", opts: ["أ) عيد الإله آمون.", "ب) عيد الاحتفال بالفيضان.", "ج) مواكب واحتفالات النصر.", "د) جلوس الملك على العرش."], ans: 3 },
-        { num: 5, q: "أي من الأعياد التالية في مصر القديمة يرتبط بمضمون ما تعبر عنه الصورة المقابلة؟", context: "🖼️ [صورة جدارية فرعونية توضح احتفالات ومواكب عسكرية وانتصارات للجيش المصري]", opts: ["أ) الأعياد الدينية.", "ب) الأعياد القومية.", "ج) الأعياد الخاصة بالفرعون.", "د) احتفالات الجيش."], ans: 3 },
-        { num: 6, q: "أي من الأعياد الآتية تتوقع أنها تأثرت نتيجة الاتجاه الفكري للملك أمنحتب الرابع؟", opts: ["أ) الأعياد الدينية والأعياد القومية.", "ب) الأعياد القومية والأعياد الخاصة بالفرعون.", "ج) الأعياد الخاصة بالفرعون واحتفالات الجيش.", "د) احتفالات الجيش والأعياد الدينية."], ans: 0 },
-        { num: 7, q: "أكثر الملابس انتشاراً في مصر كانت تصنع من ............", opts: ["أ) الكتان الخشن.", "ب) الكتان الناعم.", "ج) الحرير.", "د) القطن."], ans: 0 },
-        { num: 8, q: "يتضح من تحليل مضمون النص المقابل أنه يعبر عن ............", context: "📜 نص: «تعددت الأعياد عند المصريين القدماء حتى أن هيرودوت يذكر لنا أن الأعياد لم تكن تنقطع من أرض مصر فربما لا يفصل بين العيد والآخر سوى بضعة أيام وما إن ينتهي الاحتفال بمناسبة في مدينة ما حتى يبدأ احتفال آخر في المدينة التي تجاورها».", opts: ["أ) الأعياد الدينية.", "ب) الأعياد القومية.", "ج) الأعياد الخاصة بالفرعون.", "د) احتفالات الجيش."], ans: 0 },
-        { num: 9, q: "مثلت أقدم الأدوار التي لعبتها المرأة في مصر الفرعونية الدور ............", opts: ["أ) الديني.", "ب) الاجتماعي.", "ج) السياسي.", "د) العسكري."], ans: 1 },
-        { num: 10, q: "«ارتفعت مكانة المرأة في مصر الفرعونية وتمتعت بعديد من الحقوق ومارست المهن المختلفة». في ضوء مضمون العبارة: كان الدور الأبرز للمرأة في عصر الدولة الحديثة دورها ............", opts: ["أ) الديني.", "ب) السياسي.", "ج) الاجتماعي.", "د) الاقتصادي."], ans: 1 },
-        { num: 11, q: "ظهرت أول الأعياد الخاصة باحتفالات الجيش في عصر ............", opts: ["أ) بداية الأسرات.", "ب) الدولة القديمة.", "ج) الدولة الوسطى.", "د) الدولة الحديثة."], ans: 3 },
-        { num: 12, q: "توضح الصورة المقابلة أحد الآلهة عند المصريين القدماء ويرجع السبب الرئيسي في اتخاذها كمعبود إلى ............", context: "🖼️ [صورة الإلهة ماعت - آلهة الحق والصدق والعدل]", opts: ["أ) تفشي ظلم أصحاب النفوذ.", "ب) تعرض مصر للاحتلال.", "ج) مواجهة فساد الكهنة.", "د) انتشار الحروب الأهلية."], ans: 0 },
-        { num: 13, q: "يُعد الملك بيبي الثاني أطول من حكم مصر لمدة تزيد عن 90 عاماً لذلك نجد عهده الأكثر تميزاً في الاحتفال بـ ............", opts: ["أ) عيد الآلهة أوزوريس وآتون.", "ب) تعدد مواكب النصر.", "ج) عيد جلوسه على العرش.", "د) عودة الجيش منتصراً."], ans: 2 },
-        { num: 14, q: "اعتمدت صناعة ملابس الأغنياء في مصر القديمة على التبادل التجاري مع ............", opts: ["أ) شمال السودان.", "ب) ليبيا.", "ج) العراق.", "د) فينيقيا."], ans: 3 },
-        { num: 15, q: "أي من فئات المجتمع المصري القديم الآتية كانت الأكثر استفادة من قوانين الملك حور محب؟ فئة ............", opts: ["أ) الوزراء وحكام الأقاليم.", "ب) الموظفين والفنانين.", "ج) عمال الزراعة والرعاة.", "د) الحرفيين المهرة."], ans: 2 },
-        { num: 16, q: "ارتبطت المساكن في مصر الفرعونية بالاقتصار على استخدام مواد خام محلية باستثناء المواد المستخدمة في ............", opts: ["أ) إنشاء الأعمدة.", "ب) إنشاء الجدران.", "ج) صناعة المقاعد.", "د) فرش الأرضيات."], ans: 0 },
-        { num: 17, q: "من قوانين حور محب: «معاقبة موظفي الضرائب لما يقومون به من تلاعب». يتضح في ضوء تحليل ما سبق: أن بعض قوانين حور محب كانت موجهة ضد ............", opts: ["أ) احتكار السلع الصناعية.", "ب) إهدار المال العام.", "ج) القضايا العسكرية.", "د) تجريف الأراضي الزراعية."], ans: 1 },
-        { num: 18, q: "أمامك شكل الهرم الطبقي في مصر الفرعونية، نستنتج منه أن أقدم هيئات الحكم في مصر تنتمي إلى الطبقة ............", pyramid: true, opts: ["أ) الأولى.", "ب) الثانية.", "ج) الثالثة.", "د) الرابعة."], ans: 1 },
-        { num: 19, q: "«لعبت المرأة في مصر القديمة عديداً من الأدوار فمنهن من قمن بدور بارز ساهم في دخول البلاد إلى عصر جديد تميز بالقوة والازدهار». ينطبق مضمون العبارة السابقة على الدور الذي قامت به كل من ............", opts: ["أ) أياح حتب وتتي شري.", "ب) تتي شري ومريت آتون.", "ج) مريت آتون وحتشبسوت.", "د) حتشبسوت وأياح حتب."], ans: 0 },
-        { num: 20, q: "أي من الوسائل الترفيهية الآتية مارسها المصري القديم وساهمت في تجميل منزله؟", opts: ["أ) المصارعة.", "ب) الصيد.", "ج) التحطيب.", "د) السباحة."], ans: 1 },
-        { num: 21, q: "يمثل أكبر تقدير نالته المرأة في مصر الفرعونية ............", opts: ["أ) توليها حكم البلاد.", "ب) تصويرها كأحد المعبودات.", "ج) تعيينها كاهنة في المعابد.", "د) حصولها على حق التملك والبيع."], ans: 1 },
-        { num: 22, q: "أي من الآتي انتقل من كونه ينتمي لقمة الهرم الاجتماعي ليصبح ضمن الطبقة الثانية من طبقات المجتمع المصري نتيجة مجهودات الملك مينا السياسية؟", opts: ["أ) الوزير.", "ب) كبار الكهنة.", "ج) حكام الأقاليم.", "د) قادة الجيش."], ans: 2 },
-        { num: 23, q: "من خلال تحليل مضمون النص الذي أمامك: نجد أن بعض ملوك الدولة الحديثة قاموا بإصدار القوانين لمحاربة مشكلة ............", context: "📜 من قوانين حور محب: معاقبة من يظلم الفلاحين وما يقوم به موظفو الضرائب من تلاعب - معاقبة الذين يقترفون الجرائم في حق الشعب - منع القسوة وكثرة العمل على الأرقاء (العبيد).", opts: ["أ) التهرب الضريبي.", "ب) اضطهاد المرأة.", "ج) التمييز الطبقي.", "د) الحروب الأهلية."], ans: 2 },
-        { num: 24, q: "أي الحرف الآتية اشترك العاملون بها في أكثر من طبقة من طبقات المجتمع المصري القديم؟ حرفة ............", opts: ["أ) الرعي.", "ب) الزراعة.", "ج) الصناعة.", "د) التجارة."], ans: 2 },
-        { num: 25, q: "أي من عناصر المجتمع في مصر الفرعونية كان لها الفضل في إبراز عظمة الحضارة المصرية عبر التاريخ؟", opts: ["أ) الرعاة.", "ب) التجار.", "ج) الفنانون.", "د) عمال الزراعة."], ans: 2 },
-        { num: 26, q: "قام الملك صاحب الصورة المقابلة بإصدار عديد من التشريعات والقوانين ويرجع الهدف الرئيسي من ذلك رغبته في ............", context: "🗿 [تمثال الملك حور محب]", opts: ["أ) إظهار قوته العسكرية.", "ب) الحفاظ على مجال مصر الحيوي.", "ج) دعم استقرار المجتمع.", "د) إظهار الشكر للآلهة."], ans: 2 },
-        { num: 27, q: "ارتبط اختيار المناطق السكنية في مصر الفرعونية بـ ............", opts: ["أ) اعتدال أحوال المناخ.", "ب) تجنب الأخطار الطبيعية.", "ج) القرب من دور العبادة.", "د) القرب من مركز الحكم."], ans: 1 },
-        { num: 28, q: "أكثر المساكن انتشاراً في مصر الفرعونية كانت ............", opts: ["أ) تتكون من طابق واحد وحجرة واحدة.", "ب) تتكون من طابقين وعدة حجرات.", "ج) تتعدد بها الحجرات وتحيط بها حديقة.", "د) تتميز بالفخامة والاتساع والزينة."], ans: 0 },
-        { num: 29, q: "يدعو مضمون الحكمة المقابلة إلى ............", context: "📜 من حكم المصري القديم: «إن من يعمل بالنهار كله لا ينعم بلحظة ممتعة كذلك الذي يقضي يومه كله في اللهو واللعب فإنه لا يجد قوت يومه».", opts: ["أ) العمل.", "ب) التسامح.", "ج) المساواة.", "د) التوازن."], ans: 3 },
-        { num: 30, q: "لعبت الأم في مصر القديمة الدور الأكبر في تربية الأبناء وخاصة الفتيات وظهر ذلك عند ............", opts: ["أ) عمال الزراعة.", "ب) كبار الموظفين.", "ج) حكام الأقاليم.", "د) الفرعون وأسرته."], ans: 0 },
-        { num: 31, q: "يدل تعدد أدوار المرأة في المجتمع المصري القديم على تميز هذا المجتمع بـ ............", opts: ["أ) الانفتاح الفكري.", "ب) التسامح الديني.", "ج) الحرية السياسية.", "د) الاستقرار السياسي."], ans: 0 }
-    ];
-
-    const socialEssays = [
-        { num: 32, q: "«العقل السليم في الجسم السليم». في ضوء العبارة السابقة، دلل بالأمثلة: كيف طبق المصري القديم هذه المقولة." },
-        { num: 33, q: "«سعى الحكام إلى إصدار القوانين لتحقيق العدالة الاجتماعية وكان من أشهرها قوانين حور محب». في ضوء العبارة السابقة، اقترح قوانين أخرى تضاف إلى قوانين حور محب تهدف لتحقيق العدالة الاجتماعية في مصر الفرعونية." },
-        { num: 34, q: "من خلال دراستك لطبقات المجتمع المصري القديم: (أ) استنتج الفرق بين التمييز الطبقي والتقسيم الطبقي. (ب) وضح كيف استفادت الطبقة الدنيا بالمجتمع المصري القديم من قوانين حور محب." },
-        { num: 35, q: "دلل على صحة العبارة الآتية تاريخياً: استوعب ملوك الدولة الوسطى أخطاء ملوك الدولة القديمة في علاقتهم بالشعب." },
-        { num: 36, q: "في ضوء قوانين حور محب: وضح الأثر الناتج عن تطبيق هذه القوانين على جميع فئات الشعب المصري القديم." },
-        { num: 37, q: "«العدل أساس المُلك». كيف طبق بعض ملوك مصر الفرعونية هذه المقولة؟" }
-    ];
-
-    const religiousQuestions = [
-        { num: 1, q: "تعددت خصائص الديانة المصرية القديمة ويخرج عن تلك الخصائص ............", opts: ["أ) تعدد المعبودات.", "ب) السمو إلى التوحيد.", "ج) الإيمان بالبعث والخلود.", "د) تقديس الكهنة."], ans: 3 },
-        { num: 2, q: "ارتبط تكوين هيئة المحكمة في العالم الآخر عند القدماء المصريين بتقسيم الدولة ............", opts: ["أ) الاقتصادي.", "ب) الديني.", "ج) السياسي.", "د) الإداري."], ans: 3 },
-        { num: 3, q: "كانت مدينة طيبة في عصر الدولة الحديثة مركز لعبادة ............", opts: ["أ) آتون.", "ب) آمون.", "ج) إيزيس.", "د) أوزوريس."], ans: 1 },
-        { num: 4, q: "من خلال خريطة مراكز عبادة الآلهة نجد أن: الملك إخناتون قام بنقل عاصمة البلاد أثناء ثورته الدينية من ............", context: "🗺️ [خريطة مصر القديمة: نقل العاصمة من طيبة جنوباً إلى أخيتاتون (تل العمارنة) في مصر الوسطى]", opts: ["أ) الشمال إلى الجنوب.", "ب) الجنوب إلى الشمال.", "ج) الشرق إلى الغرب.", "د) الغرب إلى الشرق."], ans: 1 },
-        { num: 5, q: "تشير معطيات الصورة المقابلة لأطلال مدينة أخيتاتون، وكان الهدف من إنشائها ............", context: "🏛️ [صورة أطلال مدينة أخيتاتون بتل العمارنة]", opts: ["أ) تحقيق مكاسب اقتصادية وعسكرية.", "ب) الهروب من الازدحام السكاني في طيبة.", "ج) السيطرة على أجزاء الدولة.", "د) تحقيق أهداف فكرية وسياسية."], ans: 3 },
-        { num: 6, q: "«آمن اليونانيون قديماً بقوى الطبيعة وزعموا أن لكل منها إلهاً يوجهها». في ضوء العبارة السابقة: تشابهت بعض معتقدات اليونانيين قديماً مع معتقدات المصريين القدماء في ............", opts: ["أ) السمو إلى التوحيد.", "ب) الاعتقاد في البعث والخلود.", "ج) تعدد المعبودات.", "د) الإيمان بالحساب بعد الموت."], ans: 2 },
-        { num: 7, q: "تمثلت الصخرة التي تحطمت عليها طموحات إخناتون الدينية في موقف كهنة مدينة ............", opts: ["أ) طيبة.", "ب) من - نفر.", "ج) أون.", "د) أبيدوس."], ans: 0 },
-        { num: 8, q: "نتوقع أن أول ظهور للمعبودات العامة بمصر الفرعونية كان في عصر ............", opts: ["أ) بداية الأسرات.", "ب) بناة الأهرام.", "ج) الرخاء الاقتصادي.", "د) المجد الحربي."], ans: 0 },
-        { num: 9, q: "عارض كهنة آمون دعوة الملك إخناتون لأسباب ............", opts: ["أ) عسكرية.", "ب) ثقافية.", "ج) سياسية.", "د) اجتماعية."], ans: 2 },
-        { num: 10, q: "أي من المعبودات التالية أثرت بشكل غير مباشر على السياسة الخارجية للدولة المصرية في عصر الدولة الحديثة؟", opts: ["أ) حتحور.", "ب) آتون.", "ج) ماعت.", "د) أوزوريس."], ans: 1 },
-        { num: 11, q: "اكتسبت الحياة الدينية في مصر القديمة صفة جديدة نتيجة أعمال الملك ............", opts: ["أ) منتوحتب الثاني.", "ب) رمسيس الثاني.", "ج) أمنحوتب الرابع.", "د) إبسماتيك الأول."], ans: 2 },
-        { num: 12, q: "تعد المعبودات المحلية في مصر القديمة هي الأقدم في الظهور من المعبودات العامة ويرجع ذلك إلى ............", opts: ["أ) أحوال مصر السياسية.", "ب) التأثر بالحضارات المجاورة.", "ج) صعوبة التواصل بين المدن.", "د) اختلاف العادات والتقاليد."], ans: 0 },
-        { num: 13, q: "«وصف المؤرخ اليوناني هيرودوت المصريين بأنهم أتقى الأمم». في ضوء العبارة السابقة: السبب الأساسي لهذا الوصف هو ............", opts: ["أ) أنهم كانوا أقدم الشعوب إيماناً بفكرة التوحيد.", "ب) كثرة بناء المعابد والأهرامات.", "ج) تعدد المعبودات عند المصريين.", "د) تغلغل الدين في حياة المصريين."], ans: 3 },
-        { num: 14, q: "كانت أهم الإنجازات الناتجة عن تغيير المعبودات العامة في عهد أمنحوتب الرابع إنجازات ............", opts: ["أ) اقتصادية.", "ب) معمارية.", "ج) سياسية.", "د) اجتماعية."], ans: 1 },
-        { num: 15, q: "أكثر خصائص العقائد الدينية تأثيراً في سلوك المصري القديم اليومي ............", opts: ["أ) تعدد الآلهة.", "ب) السمو إلى الوحدانية.", "ج) البعث والخلود.", "د) الحساب بعد الموت."], ans: 3 },
-        { num: 16, q: "«لن ينجح في هذا الامتحان الإلهي أصحاب الثروة والجاه والأهرامات الشاهقة والقبور الفخمة». أي من خصائص الديانة المصرية الآتية تتضمن هذه العبارة؟", opts: ["أ) الإيمان بالحساب بعد الموت.", "ب) الإيمان بالبعث والخلود.", "ج) الإيمان بتعدد الآلهة.", "د) السمو إلى التوحيد."], ans: 0 },
-        { num: 17, q: "نستنتج من خلال تحليل معطيات الصورة المقابلة ............", context: "⚖️ [صورة المحاكمة في العالم الآخر: ميزان العدالة أمام أوزوريس وريشة ماعت]", opts: ["أ) تقديس المصريين للمعبودة ماعت.", "ب) سعي المصريين للتوازن بين العمل والترفيه.", "ج) إيمان المصريين بفكرة الوحدانية.", "د) سعي رجال الدين لتحقيق مكاسب سياسية."], ans: 0 },
-        { num: 18, q: "انتشرت روح التعايش والتسامح بين المصريين القدماء وعدم التعصب فيما بينهم خاصة في الناحية الدينية، لكن اختفت هذه السمات في إحدى فترات عصر ............", opts: ["أ) ما قبل الأسرات.", "ب) الدولة القديمة.", "ج) الرخاء الاقتصادي.", "د) المجد الحربي."], ans: 3 },
-        { num: 19, q: "أي من الآلهة المصرية الآتية يمثل أحد كفتي الميزان الموضحة بالصورة المقابلة؟", context: "⚖️ [صورة المحاكمة في العالم الآخر]", opts: ["أ) آمون.", "ب) أوزوريس.", "ج) ماعت.", "د) آتون."], ans: 2 },
-        { num: 20, q: "يستثنى من خصائص الديانة المصرية القديمة التي تميزت بها مصر خلال الأسرتين «11، 12» ............", opts: ["أ) تعدد المعبودات.", "ب) الإيمان بالبعث والخلود.", "ج) الإيمان بالحساب بعد الموت.", "د) السمو إلى التوحيد."], ans: 3 },
-        { num: 21, q: "نادى الملك أمنحوتب الرابع بعبادة الإله آتون وقام بنقل عاصمة البلاد من طيبة إلى أخيتاتون فكان ذلك من أسباب ............", opts: ["أ) استقرار دعوته.", "ب) تفكك وحدة البلاد.", "ج) قيام الثورة ضده.", "د) غضب الشعب منه."], ans: 2 },
-        { num: 22, q: "تأثر استقرار الإمبراطورية المصرية بشكل سلبي في عصر الدولة الحديثة بعبادة ............", opts: ["أ) أوزوريس.", "ب) آمون.", "ج) آتون.", "د) إيزيس."], ans: 2 },
-        { num: 23, q: "يتضح من خلال تحليل معطيات الخريطة المقابلة أن المقر الرئيسي لإله الموتى كان يوجد في مدينة ............", context: "🗺️ [خريطة مراكز عبادة الآلهة: أوزوريس في أبيدوس]", opts: ["أ) طيبة.", "ب) أبيدوس.", "ج) هليوبوليس.", "د) تل العمارنة."], ans: 1 },
-        { num: 24, q: "«يا قلبي الذي حملته معي منذ ولادتي لا تكن ثقيلاً بعد الموت». تنطبق المقولة السابقة على إحدى خصائص الحياة الدينية المصرية القديمة وهي ............", opts: ["أ) تعدد الآلهة.", "ب) الاعتقاد في البعث والخلود.", "ج) السمو إلى التوحيد.", "د) الإيمان بالحساب بعد الموت."], ans: 3 },
-        { num: 25, q: "أي من المعبودات المصرية الآتية لعبت دوراً مؤثراً في حياة المصريين الاجتماعية وفي العالم الآخر؟", opts: ["أ) حتحور.", "ب) آتون.", "ج) آمون.", "د) ماعت."], ans: 3 },
-        { num: 26, q: "نجح الملك مينا في توحيد الأراضي المصرية وبالرغم من ذلك كان عهده يكاد يخلو من أحد المظاهر الدينية المتمثلة في ............", opts: ["أ) بناء المقابر الحصينة.", "ب) وجود معبودات محلية.", "ج) وجود معبودات عامة.", "د) الاعتقاد في الثواب والعقاب."], ans: 2 },
-        { num: 27, q: "نتيجة للإصلاحات الإدارية المصرية في بلاد النوبة تتوقع أن الاعتراف بالمعبود «ددون» كان وسيلة للدعاية السياسية للملك ............", opts: ["أ) سنفرو.", "ب) سنوسرت الأول.", "ج) أمنحتب الرابع.", "د) مينا."], ans: 1 },
-        { num: 28, q: "يتضح من خلال تحليل الهرم الاجتماعي للمجتمع المصري المقابل أن الدعوة الآتونية فشلت في الاستمرار نتيجة الصراع بين بعض أفراد الطبقتين ............", pyramid: true, opts: ["أ) الأولى والثانية.", "ب) الثانية والثالثة.", "ج) الثالثة والرابعة.", "د) الرابعة والأولى."], ans: 0 },
-        { num: 29, q: "خلدت إحدى عجائب الدنيا السبع القائمة في مصر والتي تعد إحدى إنجازات الدولة القديمة لاعتقاد المصريين القدماء في ............", opts: ["أ) تعدد الآلهة.", "ب) الحساب بعد الموت.", "ج) البعث والخلود.", "د) السمو إلى التوحيد."], ans: 2 },
-        { num: 30, q: "أي مما يلي يعد درساً مستفاداً من فشل الدعوة الآتونية؟", opts: ["أ) فرض الأفكار بالقوة.", "ب) رفض الرأي المخالف.", "ج) الحكمة في معالجة الأمور.", "د) أهمية فرض الوصاية الفكرية."], ans: 2 },
-        { num: 31, q: "انتشار عبادة الإلهة المصرية إيزيس في أكثر من حضارة قديمة دليل على التواصل الحضاري لمصر في المجالين ............", opts: ["أ) الديني والعسكري.", "ب) الثقافي والسياسي.", "ج) الديني والثقافي.", "د) السياسي والاجتماعي."], ans: 2 },
-        { num: 32, q: "كان من المتوقع في حالة نجاح العبادة الآتونية واستمرارها ............", opts: ["أ) تغيير معتقدات الحساب بعد الموت.", "ب) انتشار عبادة آتون في سوريا.", "ج) تأثير الدين على سلوك الأفراد.", "د) اتساع الإمبراطورية المصرية."], ans: 1 },
-        { num: 33, q: "تعد أكثر المعبودات تأثراً بالتغيرات السياسية في مصر الفرعونية ............", opts: ["أ) آتون وآمون.", "ب) إيزيس وحتحور.", "ج) أوزوريس وماعت.", "د) ماعت وإيزيس."], ans: 0 },
-        { num: 34, q: "الدعوة الموضحة بالصورة المقابلة مثلت ثورة في حياة المصريين القدماء الدينية لأنها ............", context: "☀️ [صورة الملك إخناتون يتعبد لقرص الشمس آتون]", opts: ["أ) أحدثت ثورة مضادة من رجال السياسة.", "ب) زادت من تدخل الكهنة في شئون الدولة.", "ج) هدفت إلى تغيير جذري في ثوابت عقيدتهم.", "د) غيرت وجه الحياة السياسية في مصر."], ans: 2 },
-        { num: 35, q: "خرجت بعض المعبودات المصرية القديمة من المحلية إلى حيز العالمية مثل ............", opts: ["أ) آتون.", "ب) إيزيس.", "ج) ماعت.", "د) حتحور."], ans: 1 },
-        { num: 36, q: "«تدهورت الحالة السياسية لمصر في الأسرة الـ 18 تأثراً بالمعتقدات الدينية». أي من خصائص الحياة الدينية تتحدث عنها العبارة السابقة؟", opts: ["أ) تعدد المعبودات.", "ب) الإيمان بالبعث والخلود.", "ج) الإيمان بالحساب بعد الموت.", "د) السمو إلى التوحيد."], ans: 3 },
-        { num: 37, q: "اتسم المصريون القدماء بالسمو الأخلاقي وكان من أسباب ذلك ............", opts: ["أ) الاعتقاد في البعث والخلود.", "ب) تعدد المعبودات.", "ج) الإيمان بالثواب والعقاب.", "د) الوصول للوحدانية."], ans: 2 },
-        { num: 38, q: "أي خصائص الديانة المصرية القديمة الآتية ارتبطت بالحياة السياسية والإدارية ولها أثر على سلوك المصري القديم؟", opts: ["أ) تعدد المعبودات.", "ب) الإيمان بالبعث والخلود.", "ج) الإيمان بالحساب بعد الموت.", "د) السمو إلى الوحدانية."], ans: 2 },
-        { num: 39, q: "خاض كهنة الإله آمون وبعض رجال الدولة صراعاً ضد دعوة إخناتون وتمثل الدافع الدفين لذلك الحفاظ على ............", opts: ["أ) وحدة الدولة المصرية.", "ب) الإمبراطورية المصرية.", "ج) مصالحهم الخاصة.", "د) عبادة الإله آمون."], ans: 2 },
-        { num: 40, q: "«الغاية لا تبرر الوسيلة بل الوسيلة قد تفسد الغاية كلها مهما كانت نيتك حسنة». من المتوقع إذا تم مراعاة الحكمة السابقة أن تستمر إحدى خصائص الديانة المصرية القديمة لفترة زمنية طويلة وهي ............", opts: ["أ) تعدد المعبودات.", "ب) الإيمان بالبعث والخلود.", "ج) الإيمان بالحساب بعد الموت.", "د) السمو إلى التوحيد."], ans: 3 }
-    ];
-
-    const religiousEssays = [
-        { num: 41, q: "أثبت صحة العبارة تاريخياً: أثرت مصر الفرعونية دينياً في معتقدات العالم القديم." },
-        { num: 42, q: "دلل على صحة العبارة تاريخياً: أساء إخناتون اختيار معاونيه." },
-        { num: 43, q: "حدد من خلال ما درست: أثر الدين على الحياة السياسية بمصر الفرعونية في عصر الدولة الحديثة." },
-        { num: 44, q: "ما الدروس المستفادة من: ثورة إخناتون الدينية؟" }
-    ];
-
-    // ======================== 2. AUDIO ENGINE (Web Audio API) ========================
-    let audioCtx = null;
-    let musicInterval = null;
-    let isMusicPlaying = false;
-
-    function initAudio() {
-        if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-    }
-
-    function playClick() {
-        initAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.08);
-    }
-
-    function playSelectSound() {
-        initAudio();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(660, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.12);
-    }
-
-    // Pharaonic Hijaz / Double Harmonic Major Piano & Harp Melody
-    function toggleMusic() {
-        initAudio();
-        const btn = document.getElementById('musicBtn');
-        if (isMusicPlaying) {
-            clearInterval(musicInterval);
-            isMusicPlaying = false;
-            btn.innerHTML = "🎵 تشغيل الموسيقى";
-            return;
-        }
-        isMusicPlaying = true;
-        btn.innerHTML = "⏸️ إيقاف الموسيقى";
-
-        // D Hijaz / Double Harmonic scale frequencies (D4, Eb4, F#4, G4, A4, Bb4, C#5, D5)
-        const notes = [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 554.37, 587.33];
-        const melodyPattern = [0, 2, 3, 4, 5, 4, 3, 2, 0, 4, 7, 5, 4, 3, 2, 1];
-        let step = 0;
-
-        const playNote = () => {
-            if (!isMusicPlaying) return;
-            const freq = notes[melodyPattern[step % melodyPattern.length]];
-            step++;
-
-            const osc = audioCtx.createOscillator();
-            const osc2 = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = 'sine';
-            osc2.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            osc2.frequency.setValueAtTime(freq * 0.5, audioCtx.currentTime);
-
-            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-            gain.gain.linearRampToValueAtTime(0.07, audioCtx.currentTime + 0.08);
-            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.4);
-
-            osc.connect(gain);
-            osc2.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start();
-            osc2.start();
-            osc.stop(audioCtx.currentTime + 1.45);
-            osc2.stop(audioCtx.currentTime + 1.45);
-        };
-
-        playNote();
-        musicInterval = setInterval(playNote, 750);
-    }
-
-    // ======================== 3. THEMES & BACKGROUNDS ========================
-    const backgrounds = [
-        "url('https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1920&q=80')",
-        "url('https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1920&q=80')",
-        "url('https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=1920&q=80')",
-        "url('https://images.unsplash.com/photo-1553913861-c0fddf2619ee?auto=format&fit=crop&w=1920&q=80')"
-    ];
-    let currentBgIndex = 0;
-
-    function cycleBg() {
-        currentBgIndex = (currentBgIndex + 1) % backgrounds.length;
-        document.documentElement.style.setProperty('--bg-image', backgrounds[currentBgIndex]);
-    }
-
-    function setTheme(theme) {
-        document.body.setAttribute('data-theme', theme);
-    }
-
-    // ======================== 4. RENDER QUESTIONS ========================
-    const userAnswers = {
-        social: {},
-        religious: {},
-        socialEssays: {},
-        religiousEssays: {}
-    };
-
-    function createPyramidHTML() {
-        return `
-            <div class="pyramid-diagram">
-                <div class="p-tier" style="width: 45%;">1. فرعون وأسرته</div>
-                <div class="p-tier" style="width: 65%;">2. الوزير وكبار الكهنة وحكام الأقاليم</div>
-                <div class="p-tier" style="width: 82%;">3. الموظفون والفنانون والحرفيون المهرة</div>
-                <div class="p-tier" style="width: 100%;">4. عمال الزراعة والصناعة والرعاة والخدم</div>
-            </div>
-        `;
-    }
-
-    function renderAllQuestions() {
-        const sContainer = document.getElementById('socialContainer');
-        const rContainer = document.getElementById('religiousContainer');
-
-        sContainer.innerHTML = `<h3 style="color: var(--gold-primary); margin-bottom: 15px;">أولاً: الأسئلة الموضوعية (ركن الحياة الاجتماعية)</h3>` +
-            socialQuestions.map(item => renderMcqCard(item, 'social')).join('') +
-            `<h3 style="color: var(--gold-primary); margin: 25px 0 15px;">ثانياً: الأسئلة المقالية (ركن الحياة الاجتماعية)</h3>` +
-            socialEssays.map(item => renderEssayCard(item, 'socialEssays')).join('');
-
-        rContainer.innerHTML = `<h3 style="color: var(--gold-primary); margin-bottom: 15px;">أولاً: الأسئلة الموضوعية (ركن الحياة الدينية)</h3>` +
-            religiousQuestions.map(item => renderMcqCard(item, 'religious')).join('') +
-            `<h3 style="color: var(--gold-primary); margin: 25px 0 15px;">ثانياً: الأسئلة المقالية (ركن الحياة الدينية)</h3>` +
-            religiousEssays.map(item => renderEssayCard(item, 'religiousEssays')).join('');
-    }
-
-    function renderMcqCard(item, sectionKey) {
-        const contextHTML = item.context ? `<div class="q-context-box">${item.context}</div>` : '';
-        const pyramidHTML = item.pyramid ? createPyramidHTML() : '';
-        const optionsHTML = item.opts.map((opt, idx) => `
-            <div class="option-label" id="opt_${sectionKey}_${item.num}_${idx}" onclick="selectOption('${sectionKey}', ${item.num}, ${idx})">
-                <span>${opt}</span>
-            </div>
-        `).join('');
-
-        return `
-            <div class="question-card">
-                <div class="q-header">
-                    <div class="q-num">${item.num}</div>
-                    <div class="q-text">${item.q}</div>
+                <!-- تحذير المراقبة المشددة -->
+                <div class="mt-6 max-w-3xl mx-auto rounded-2xl bg-red-600/15 dark:bg-red-950/60 border-2 border-red-500/70 p-4 text-right flex items-start gap-3 shadow-lg">
+                    <div class="text-2xl md:text-3xl animate-bounce">🚨</div>
+                    <div>
+                        <h3 class="font-black text-red-700 dark:text-red-400 text-sm md:text-base">
+                            تنبيه هام جداً: نظام المراقبة الفرعوني المشدد نشط!
+                        </h3>
+                        <p class="text-xs md:text-sm text-red-900 dark:text-red-200 mt-1 leading-relaxed font-semibold">
+                            بمجرد بدء الاختبار، يُمنع منعاً باتاً الخروج من الصفحة، أو فتح تبويب آخر، أو تصغير المتصفح، أو الانتقال لتطبيق آخر.
+                            <span class="underline font-black">أي محاولة للخروج ستؤدي إلى إغلاق الاختبار فوراً وإرسال نتيجتك للمستر بدرجة (صفر) تلقائياً!</span>
+                        </p>
+                    </div>
                 </div>
-                ${contextHTML}
-                ${pyramidHTML}
-                <div class="options-grid">${optionsHTML}</div>
-            </div>
-        `;
-    }
 
-    function renderEssayCard(item, essayKey) {
-        return `
-            <div class="question-card">
-                <div class="q-header">
-                    <div class="q-num">${item.num}</div>
-                    <div class="q-text">${item.q}</div>
-                </div>
-                <textarea class="essay-input" placeholder="اكتب إجابتك المقالية هنا..." oninput="userAnswers['${essayKey}'][${item.num}] = this.value"></textarea>
-            </div>
-        `;
-    }
+                <!-- نموذج بيانات الطالب واختيار الركن -->
+                <div class="mt-8 max-w-3xl mx-auto space-y-6 text-right">
+                    <div>
+                        <label for="student-name-input" class="block text-sm md:text-base font-extrabold mb-2 text-amber-900 dark:text-amber-300">
+                            ✍️ اكتب اسمك الثلاثي قبل دخول المعبد:
+                        </label>
+                        <input type="text" id="student-name-input" placeholder="اكتب اسمك بالكامل هنا..."
+                            class="w-full px-4 py-3.5 rounded-2xl bg-white/90 dark:bg-lapis-900/90 border-2 border-amber-500/50 focus:border-amber-400 focus:outline-none text-base md:text-lg font-bold text-papyrus-900 dark:text-white shadow-inner transition">
+                        <p id="name-error-msg" class="hidden text-red-500 text-xs font-bold mt-1.5">⚠️ من فضلك اكتب اسمك أولاً قبل اختيار الركن وبدء الاختبار!</p>
+                    </div>
 
-    function selectOption(sectionKey, qNum, optIdx) {
-        playSelectSound();
-        userAnswers[sectionKey][qNum] = optIdx;
-        for (let i = 0; i < 4; i++) {
-            const el = document.getElementById(`opt_${sectionKey}_${qNum}_${i}`);
-            if (el) el.classList.remove('selected');
-        }
-        document.getElementById(`opt_${sectionKey}_${qNum}_${optIdx}`).classList.add('selected');
-        updateProgress();
-    }
+                    <!-- اختيار الركن -->
+                    <div>
+                        <label class="block text-sm md:text-base font-extrabold mb-3 text-amber-900 dark:text-amber-300">
+                            🏛️ اختر ركن الاختبار الذي تريد خوضه:
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- ركن 1: الحياة الاجتماعية -->
+                            <div onclick="selectSection('social')" id="card-section-social"
+                                class="section-card cursor-pointer rounded-2xl p-5 border-2 border-amber-500/40 bg-white/60 dark:bg-lapis-900/70 hover:border-amber-400 transition-all relative overflow-hidden group">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-3xl">🏺</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300">الدرس الرابع</span>
+                                </div>
+                                <h4 class="font-black text-lg text-amber-900 dark:text-amber-300">ركن الحياة الاجتماعية</h4>
+                                <p class="text-xs text-papyrus-800 dark:text-slate-300 mt-1">طبقات المجتمع، قوانين حور محب، المرأة، المساكن والأعياد.</p>
+                                <div class="mt-3 pt-2 border-t border-amber-500/20 flex justify-between text-xs font-bold text-amber-700 dark:text-amber-400">
+                                    <span>31 اختياري</span>
+                                    <span>6 مقالي</span>
+                                </div>
+                            </div>
 
-    function updateProgress() {
-        const totalAnswered = Object.keys(userAnswers.social).length + Object.keys(userAnswers.religious).length;
-        document.getElementById('answeredCount').innerText = totalAnswered;
-    }
-
-    function switchSection(sec) {
-        if (sec === 'social') {
-            document.getElementById('socialContainer').classList.remove('hidden');
-            document.getElementById('religiousContainer').classList.add('hidden');
-            document.getElementById('tabSocialBtn').classList.add('active');
-            document.getElementById('tabReligiousBtn').classList.remove('active');
-        } else {
-            document.getElementById('socialContainer').classList.add('hidden');
-            document.getElementById('religiousContainer').classList.remove('hidden');
-            document.getElementById('tabSocialBtn').classList.remove('active');
-            document.getElementById('tabReligiousBtn').classList.add('active');
-        }
-        window.scrollTo({ top: 120, behavior: 'smooth' });
-    }
-
-    // ======================== 5. STRICT ANTI-CHEAT & EXAM FLOW ========================
-    let examActive = false;
-    let currentStudent = "";
-
-    function startExam() {
-        const nameInput = document.getElementById('studentName').value.trim();
-        if (!nameInput) {
-            alert("من فضلك اكتب اسمك أولاً قبل الدخول إلى الاختبار!");
-            return;
-        }
-        currentStudent = nameInput;
-        document.getElementById('displayStudentName').innerText = currentStudent;
-
-        renderAllQuestions();
-        document.getElementById('entryScreen').classList.add('hidden');
-        document.getElementById('examScreen').classList.remove('hidden');
-
-        examActive = true;
-        activateStrictProctoring();
-    }
-
-    function activateStrictProctoring() {
-        // Detect tab switch / minimizing / switching apps
-        document.addEventListener("visibilitychange", handleViolation);
-        window.addEventListener("blur", handleViolation);
-        document.addEventListener("contextmenu", e => { if (examActive) e.preventDefault(); });
-    }
-
-    function handleViolation() {
-        if (!examActive) return;
-        submitExam(true);
-    }
-
-    function submitExam(isCheating) {
-        if (!examActive) return;
-        examActive = false;
-        document.removeEventListener("visibilitychange", handleViolation);
-        window.removeEventListener("blur", handleViolation);
-
-        let socialScore = 0;
-        let religiousScore = 0;
-
-        if (!isCheating) {
-            socialQuestions.forEach(q => {
-                if (userAnswers.social[q.num] === q.ans) socialScore++;
-            });
-            religiousQuestions.forEach(q => {
-                if (userAnswers.religious[q.num] === q.ans) religiousScore++;
-            });
-        }
-
-        const totalScore = isCheating ? 0 : (socialScore + religiousScore);
-
-        // Save to LocalStorage for Teacher Dashboard
-        const record = {
-            id: Date.now(),
-            name: currentStudent,
-            totalScore: totalScore,
-            socialScore: isCheating ? 0 : socialScore,
-            religiousScore: isCheating ? 0 : religiousScore,
-            cheated: isCheating,
-            timestamp: new Date().toLocaleString('ar-EG'),
-            answers: JSON.parse(JSON.stringify(userAnswers))
-        };
-
-        const existing = JSON.parse(localStorage.getItem('pharaoh_exam_results') || '[]');
-        existing.unshift(record);
-        localStorage.setItem('pharaoh_exam_results', JSON.stringify(existing));
-
-        // Update UI
-        document.getElementById('examScreen').classList.add('hidden');
-        document.getElementById('resultScreen').classList.remove('hidden');
-
-        if (isCheating) {
-            document.getElementById('resultIcon').innerText = "🚨";
-            document.getElementById('resultTitle').innerText = "تم إغلاق الاختبار تلقائياً لمخالفة تعليمات المراقبة!";
-            document.getElementById('resultTitle').style.color = "var(--danger)";
-            document.getElementById('resultDesc').innerText = "رصد النظام محاولة خروجك من صفحة الاختبار أثناء الامتحان، وتم إرسال النتيجة للمستر بدرجة صفر تلقائياً.";
-            document.getElementById('finalScoreDisplay').innerText = "0 / 71";
-            document.getElementById('finalScoreDisplay').style.color = "var(--danger)";
-            document.getElementById('sectionBreakdown').innerText = "الحالة: مخالفة نظام الرقابة المشددة";
-        } else {
-            document.getElementById('resultIcon').innerText = "🏆";
-            document.getElementById('resultTitle').innerText = "أحسنت! تم إرسال نتيجتك إلى المستر بنجاح";
-            document.getElementById('resultDesc').innerText = `شكراً لك يا ${currentStudent}، تم حفظ درجاتك وإجاباتك المقالية في سجل المستر.`;
-            document.getElementById('finalScoreDisplay').innerText = `${totalScore} / 71`;
-            document.getElementById('sectionBreakdown').innerText = `ركن الحياة الاجتماعية: ${socialScore} / 31  |  ركن الحياة الدينية: ${religiousScore} / 40`;
-        }
-    }
-
-    // ======================== 6. ADMIN PANEL (PASSWORD: 77889900) ========================
-    function openAdminLogin() {
-        if (examActive) {
-            alert("لا يمكن فتح لوحة المستر أثناء أداء الطالب للاختبار!");
-            return;
-        }
-        document.getElementById('adminPassInput').value = "";
-        document.getElementById('adminModal').classList.remove('hidden');
-        document.getElementById('adminPassInput').focus();
-    }
-
-    function closeAdminModal() {
-        document.getElementById('adminModal').classList.add('hidden');
-    }
-
-    function verifyAdmin() {
-        const pass = document.getElementById('adminPassInput').value;
-        if (pass === "77889900") {
-            closeAdminModal();
-            renderAdminTable();
-            document.getElementById('entryScreen').classList.add('hidden');
-            document.getElementById('resultScreen').classList.add('hidden');
-            document.getElementById('adminScreen').classList.remove('hidden');
-        } else {
-            alert("كلمة المرور غير صحيحة!");
-        }
-    }
-
-    function closeAdmin() {
-        document.getElementById('adminScreen').classList.add('hidden');
-        document.getElementById('entryScreen').classList.remove('hidden');
-    }
-
-    function renderAdminTable() {
-        const records = JSON.parse(localStorage.getItem('pharaoh_exam_results') || '[]');
-        const tbody = document.getElementById('adminTableBody');
-        if (records.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="8" style="padding: 25px; color: var(--text-muted);">لا توجد نتائج مسجلة حتى الآن.</td></tr>`;
-            return;
-        }
-        tbody.innerHTML = records.map((r, i) => `
-            <tr>
-                <td>${i + 1}</td>
-                <td><strong>${r.name}</strong></td>
-                <td style="font-weight: 900; color: ${r.cheated ? 'var(--danger)' : 'var(--gold-primary)'};">${r.totalScore} / 71</td>
-                <td>${r.socialScore} / 31</td>
-                <td>${r.religiousScore} / 40</td>
-                <td>${r.cheated ? '<span class="badge-cheat">مخالفة خروج (صفر)</span>' : '<span class="badge-ok">سليم ومنضبط</span>'}</td>
-                <td style="font-size: 0.8rem;">${r.timestamp}</td>
-                <td><button class="ctrl-btn" style="padding: 4px 10px; margin: 0 auto;" onclick="viewStudentDetails(${r.id})">عرض الإجابات</button></td>
-            </tr>
-        `).join('');
-    }
-
-    function viewStudentDetails(id) {
-        const records = JSON.parse(localStorage.getItem('pharaoh_exam_results') || '[]');
-        const r = records.find(item => item.id === id);
-        if (!r) return;
-
-        document.getElementById('detailsTitle').innerText = `إجابات الطالب: ${r.name} (${r.totalScore}/71)`;
-        let html = `<p><strong>حالة المراقبة:</strong> ${r.cheated ? 'تم رصد محاولة خروج وإعطاء صفر تلقائياً' : 'التزم الطالب بالتعليمات'}</p><hr style="margin: 12px 0; border-color: var(--border-gold);">`;
-
-        html += `<h4 style="color: var(--gold-primary);">إجابات الأسئلة المقالية - الحياة الاجتماعية:</h4>`;
-        socialEssays.forEach(e => {
-            const ans = (r.answers.socialEssays && r.answers.socialEssays[e.num]) || "لم يتم الإجابة";
-            html += `<p style="margin-bottom: 8px;"><strong>س${e.num}: ${e.q}</strong><br><span style="color: var(--text-muted);">الإجابة: ${ans}</span></p>`;
-        });
-
-        html += `<h4 style="color: var(--gold-primary); margin-top: 15px;">إجابات الأسئلة المقالية - الحياة الدينية:</h4>`;
-        religiousEssays.forEach(e => {
-            const ans = (r.answers.religiousEssays && r.answers.religiousEssays[e.num]) || "لم يتم الإجابة";
-            html += `<p style="margin-bottom: 8px;"><strong>س${e.num}: ${e.q}</strong><br><span style="color: var(--text-muted);">الإجابة: ${ans}</span></p>`;
-        });
-
-        document.getElementById('detailsContent').innerHTML = html;
-        document.getElementById('detailsModal').classList.remove('hidden');
-    }
-
-    function clearRecords() {
-        if (confirm("هل أنت متأكد من مسح جميع نتائج الطلاب؟")) {
-            localStorage.removeItem('pharaoh_exam_results');
-            renderAdminTable();
-        }
-    }
-
-    function exportCSV() {
-        const records = JSON.parse(localStorage.getItem('pharaoh_exam_results') || '[]');
-        if (records.length === 0) {
-            alert("لا توجد بيانات لتصديرها.");
-            return;
-        }
-        let csv = "﻿اسم الطالب,الدرجة الكلية,الحياة الاجتماعية,الحياة الدينية,حالة المراقبة,وقت التسليم
-";
-        records.forEach(r => {
-            csv += `"${r.name}",${r.totalScore},${r.socialScore},${r.religiousScore},"${r.cheated ? 'مخالفة خروج' : 'سليم'}","${r.timestamp}"
-`;
-        });
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = "نتائج_اختبار_التاريخ.csv";
-        link.click();
-    }
-</script>
-</body>
-</html>
+                            <!-- ركن 2: الحياة الدينية -->
+                            <div onclick="selectSection('religious')" id="card-section-religious"
+                                class="section-card cursor-pointer rounded-2xl p-5 border-2 border-amber-500/40 bg-white/60 dark:bg-lapis-900/70 hover:border-amber-400 transition-all relative overflow-hidden group">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-3xl">𓋹</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-800 dark:text-amber-300">الدرس الخامس</span>
+                       
